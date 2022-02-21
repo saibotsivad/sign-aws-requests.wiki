@@ -43,3 +43,9 @@ const secrets = secretsManager({
 
 const value = await secrets('GetSecretValue', { SecretId: 'test/foo/pants' })
 ```
+
+**Note:** if you are using this within an AWS Lambda and want to use the IAM permissions assigned to the Lambda, you'll need to add one more header:
+
+```
+'X-Amz-Security-Token': process.env.AWS_SESSION_TOKEN
+```
